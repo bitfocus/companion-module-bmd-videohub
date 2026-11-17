@@ -452,10 +452,13 @@ export function getPresets(
 					type: 'template',
 					presetId: 'select_destination',
 					templateVariableName: 'output',
-					templateValues: state.iterateAllOutputs().map((output) => ({
-						name: `Selection destination button for ${output.name}`,
-						value: output.outputId + 1,
-					})),
+					templateValues: state
+						.iterateAllOutputs()
+						.slice(0, 300) // HACK: Limit to avoid UI lockup
+						.map((output) => ({
+							name: `Selection destination button for ${output.name}`,
+							value: output.outputId + 1,
+						})),
 				},
 				{
 					id: 'route_source',
@@ -463,10 +466,13 @@ export function getPresets(
 					type: 'template',
 					presetId: 'route_source',
 					templateVariableName: 'input',
-					templateValues: state.iterateInputs().map((input) => ({
-						name: `Route ${input.name} to selected destination`,
-						value: input.id + 1,
-					})),
+					templateValues: state
+						.iterateInputs()
+						.slice(0, 300) // HACK: Limit to avoid UI lockup
+						.map((input) => ({
+							name: `Route ${input.name} to selected destination`,
+							value: input.id + 1,
+						})),
 				},
 			],
 		},

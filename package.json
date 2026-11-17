@@ -27,5 +27,5 @@
 		"vitest": "^4.1.11"
 	},
 	"prettier": "@companion-module/tools/.prettierrc.json",
-	"packageManager": "yarn@4.17.0"
+	"packageManager": "yarn@4.18.1"
 }
