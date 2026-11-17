@@ -70,7 +70,7 @@ export function getConfigFields(): SomeCompanionConfigField[] {
 			default: 12,
 			width: 3,
 			min: 0,
-			max: 288,
+			max: 10000,
 		},
 		{
 			type: 'number',
@@ -79,7 +79,7 @@ export function getConfigFields(): SomeCompanionConfigField[] {
 			default: 12,
 			width: 3,
 			min: 0,
-			max: 288,
+			max: 10000,
 		},
 		{
 			type: 'number',
@@ -88,7 +88,7 @@ export function getConfigFields(): SomeCompanionConfigField[] {
 			default: 0,
 			width: 3,
 			min: 0,
-			max: 288,
+			max: 10000,
 		},
 		{
 			type: 'number',
@@ -97,7 +97,7 @@ export function getConfigFields(): SomeCompanionConfigField[] {
 			default: 0,
 			width: 3,
 			min: 0,
-			max: 288,
+			max: 10000,
 		},
 	]
 }
