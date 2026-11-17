@@ -598,7 +598,7 @@ export function getActions(
 
 						self.log('info', routes.length + ' Routes read from File: ' + source_file)
 					} catch (err: any) {
-						self.log('error', err + ' in File:' + source_file)
+						self.log('error', (err instanceof Error ? err.message : String(err)) + ' in File:' + source_file)
 					}
 				} catch (e: any) {
 					self.log('error', 'File Read Error: ' + e.message)
