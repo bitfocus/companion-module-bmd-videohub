@@ -2,6 +2,9 @@
 
 See HELP.md and LICENSE
 
+**Changes in v3.3.0**
+
+- Increase supported input and output counts beyond what BMD supports.
 
 **Changes in v3.2.0**
 
