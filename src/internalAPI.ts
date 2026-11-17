@@ -43,16 +43,13 @@ export function updateDevice(self: InstanceBaseExt, _labeltype: string, data: st
 
 /**
  * INTERNAL: Updates variables based on data from the Videohub
- *
- * @param {string} labeltype - the command/data type being passed
- * @param {Object} object - the collected data
  */
-export function updateLabels(self: InstanceBaseExt, state: VideohubState, labeltype: string, data: string[]) {
+export function updateLabels(self: InstanceBaseExt, state: VideohubState, labeltype: string, data: string[]): void {
 	const variableValues: Partial<VariablesSchema> = {}
 
 	for (const line of data) {
 		const [numStr, ...values] = line.split(/ /)
-		let num = parseInt(numStr)
+		const num = parseInt(numStr)
 		const label = values.join(' ')
 
 		switch (labeltype) {
@@ -116,7 +113,7 @@ export function updateLabels(self: InstanceBaseExt, state: VideohubState, labelt
  * @access protected
  * @since 1.1.0
  */
-export function updateLocks(self: InstanceBaseExt, labeltype: string, lines: string[]) {
+export function updateLocks(self: InstanceBaseExt, labeltype: string, lines: string[]): void {
 	const state = self.state
 	const variableValues: Partial<VariablesSchema> = {}
 
@@ -162,7 +159,7 @@ export function updateLocks(self: InstanceBaseExt, labeltype: string, lines: str
  * @param {string} labeltype - the command/data type being passed
  * @param {Object} object - the collected data
  */
-export function updateRouting(self: InstanceBaseExt, state: VideohubState, labeltype: string, data: string[]) {
+export function updateRouting(self: InstanceBaseExt, state: VideohubState, labeltype: string, data: string[]): void {
 	const variableValues: Partial<VariablesSchema> = {}
 
 	for (const line of data) {
@@ -247,10 +244,10 @@ export function updateRouting(self: InstanceBaseExt, state: VideohubState, label
  * @param {string} labeltype - the command/data type being passed
  * @param {Object} object - the collected data
  */
-export function updateStatus(_self: InstanceBaseExt, state: VideohubState, labeltype: string, data: string[]) {
+export function updateStatus(_self: InstanceBaseExt, state: VideohubState, labeltype: string, data: string[]): void {
 	for (const line of data) {
 		const [numStr, ...values] = line.split(/ /)
-		let num = parseInt(numStr)
+		const num = parseInt(numStr)
 		const label = values.join(' ')
 
 		switch (labeltype) {
@@ -305,7 +302,7 @@ export class VideohubApi {
 		this.#queue.flush(reason)
 	}
 
-	#sendCommand(cmd: string): Promise<void> {
+	async #sendCommand(cmd: string): Promise<void> {
 		return this.#queue.enqueue(cmd)
 	}
 

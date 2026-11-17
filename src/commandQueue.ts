@@ -70,7 +70,7 @@ export class CommandQueue {
 	 * Queue a command block. The returned promise settles when the device acknowledges it,
 	 * rejects it with a NAK, or the connection is torn down.
 	 */
-	enqueue(cmd: string): Promise<void> {
+	async enqueue(cmd: string): Promise<void> {
 		return new Promise<void>((resolve, reject) => {
 			this.#queue.push({ cmd, resolve, reject })
 			this.#pump()

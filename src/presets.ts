@@ -482,25 +482,23 @@ export function getPresets(
 			definitions: state
 				.iteratePrimaryOutputs()
 				.slice(0, 40) // HACK: Limit to avoid UI lockup
-				.map(
-					(output): CompanionPresetGroupTemplate => ({
-						id: `fixed_output_${output.outputId}`,
-						name: `To Output ${output.outputId + 1}`,
-						type: 'template',
-						presetId: 'route_output',
-						templateVariableName: 'input',
-						templateValues: state
-							.iterateInputs()
-							.slice(0, 40) // HACK: Limit to avoid UI lockup
-							.map((input) => ({
-								name: `Output ${output.outputId + 1} button for ${input.name}`,
-								value: input.id + 1,
-							})),
-						commonVariableValues: {
-							output: output.outputId + 1,
-						},
-					}),
-				),
+				.map((output): CompanionPresetGroupTemplate => ({
+					id: `fixed_output_${output.outputId}`,
+					name: `To Output ${output.outputId + 1}`,
+					type: 'template',
+					presetId: 'route_output',
+					templateVariableName: 'input',
+					templateValues: state
+						.iterateInputs()
+						.slice(0, 40) // HACK: Limit to avoid UI lockup
+						.map((input) => ({
+							name: `Output ${output.outputId + 1} button for ${input.name}`,
+							value: input.id + 1,
+						})),
+					commonVariableValues: {
+						output: output.outputId + 1,
+					},
+				})),
 		},
 		{
 			id: 'momentary-routing',
@@ -508,25 +506,23 @@ export function getPresets(
 			definitions: state
 				.iteratePrimaryOutputs()
 				.slice(0, 40) // HACK: Limit to avoid UI lockup
-				.map(
-					(output): CompanionPresetGroupTemplate => ({
-						id: `momentary_output_${output.outputId}`,
-						name: `To Output ${output.outputId + 1}`,
-						type: 'template',
-						presetId: 'route_output_momentary',
-						templateVariableName: 'input',
-						templateValues: state
-							.iterateInputs()
-							.slice(0, 40) // HACK: Limit to avoid UI lockup
-							.map((input) => ({
-								name: `Output ${output.outputId + 1} button for ${input.name} (momentary)`,
-								value: input.id + 1,
-							})),
-						commonVariableValues: {
-							output: output.outputId + 1,
-						},
-					}),
-				),
+				.map((output): CompanionPresetGroupTemplate => ({
+					id: `momentary_output_${output.outputId}`,
+					name: `To Output ${output.outputId + 1}`,
+					type: 'template',
+					presetId: 'route_output_momentary',
+					templateVariableName: 'input',
+					templateValues: state
+						.iterateInputs()
+						.slice(0, 40) // HACK: Limit to avoid UI lockup
+						.map((input) => ({
+							name: `Output ${output.outputId + 1} button for ${input.name} (momentary)`,
+							value: input.id + 1,
+						})),
+					commonVariableValues: {
+						output: output.outputId + 1,
+					},
+				})),
 		},
 	]
 
@@ -537,26 +533,24 @@ export function getPresets(
 			definitions: state
 				.iterateSerials()
 				.slice(0, 20) // HACK: Limit to avoid UI lockup
-				.map(
-					(serialOut): CompanionPresetGroupTemplate => ({
-						id: `serial_output_${serialOut.id}`,
-						name: `To Serial ${serialOut.id + 1}`,
-						type: 'template',
-						presetId: 'route_serial',
-						templateVariableName: 'input',
-						templateValues: state
-							.iterateSerials()
-							.slice(0, 20) // HACK: Limit to avoid UI lockup
-							.filter((v) => v.id !== serialOut.id) // Don't route a serial port to itself
-							.map((serialIn) => ({
-								name: `Route Serial ${serialIn.id + 1} to ${serialOut.id + 1}`,
-								value: serialIn.id + 1,
-							})),
-						commonVariableValues: {
-							output: serialOut.id + 1,
-						},
-					}),
-				),
+				.map((serialOut): CompanionPresetGroupTemplate => ({
+					id: `serial_output_${serialOut.id}`,
+					name: `To Serial ${serialOut.id + 1}`,
+					type: 'template',
+					presetId: 'route_serial',
+					templateVariableName: 'input',
+					templateValues: state
+						.iterateSerials()
+						.slice(0, 20) // HACK: Limit to avoid UI lockup
+						.filter((v) => v.id !== serialOut.id) // Don't route a serial port to itself
+						.map((serialIn) => ({
+							name: `Route Serial ${serialIn.id + 1} to ${serialOut.id + 1}`,
+							value: serialIn.id + 1,
+						})),
+					commonVariableValues: {
+						output: serialOut.id + 1,
+					},
+				})),
 		})
 	}
 

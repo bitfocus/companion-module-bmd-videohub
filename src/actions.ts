@@ -142,7 +142,7 @@ export function getActions(
 				},
 			],
 			callback: async (action) => {
-				let name: string = String(action.options.label)
+				const name: string = String(action.options.label)
 				const output = state.getOutputById(Number(action.options.destination) - 1)
 				if (!output) return
 
@@ -168,7 +168,7 @@ export function getActions(
 				},
 			],
 			callback: async (action) => {
-				let name: string = String(action.options.label)
+				const name: string = String(action.options.label)
 
 				const input = state.getInput(Number(action.options.source) - 1)
 				if (!input) return
@@ -196,7 +196,7 @@ export function getActions(
 				},
 			],
 			callback: async (action) => {
-				let name: string = String(action.options.label)
+				const name: string = String(action.options.label)
 
 				const serial = state.getSerial(Number(action.options.serial) - 1)
 				if (!serial) return
@@ -292,6 +292,7 @@ export function getActions(
 
 				if (!output) return
 
+				// eslint-disable-next-line no-useless-assignment
 				let fallbackpop = output.fallback.pop() // The current route (i.e what the hardware is actually set to)
 				// has already been pushed onto the stack at "updateRouting" so to
 				// get to the last route we have to first pop this one off.
@@ -357,7 +358,7 @@ export function getActions(
 
 				self.checkFeedbacks('selected_destination', 'take_tally_dest', 'selected_source', 'take_tally_source')
 
-				let values: Partial<VariablesSchema> = {}
+				const values: Partial<VariablesSchema> = {}
 				updateSelectedDestinationVariables(state, values)
 				self.setVariableValues(values)
 			},
@@ -401,7 +402,7 @@ export function getActions(
 
 				self.checkFeedbacks('selected_destination', 'take_tally_dest', 'selected_source', 'take_tally_source')
 
-				let values: Partial<VariablesSchema> = {}
+				const values: Partial<VariablesSchema> = {}
 				updateSelectedDestinationVariables(state, values)
 				self.setVariableValues(values)
 			},
@@ -439,7 +440,7 @@ export function getActions(
 					await api.setOutputRoute(output, Number(action.options.source) - 1, !!action.options.ignore_lock)
 				}
 
-				let values: Partial<VariablesSchema> = {}
+				const values: Partial<VariablesSchema> = {}
 				updateSelectedDestinationVariables(state, values)
 				self.setVariableValues(values)
 			},
@@ -508,7 +509,7 @@ export function getActions(
 					await api.setOutputRoute(output, newSource, !!action.options.ignore_lock)
 				}
 
-				let values: Partial<VariablesSchema> = {}
+				const values: Partial<VariablesSchema> = {}
 				updateSelectedDestinationVariables(state, values)
 				self.setVariableValues(values)
 			},
@@ -528,7 +529,7 @@ export function getActions(
 				const op = state.queuedOp
 				state.queuedOp = undefined
 
-				let values: Partial<VariablesSchema> = {}
+				const values: Partial<VariablesSchema> = {}
 				updateSelectedDestinationVariables(state, values)
 				self.setVariableValues(values)
 
@@ -544,7 +545,7 @@ export function getActions(
 			options: [],
 			callback: () => {
 				state.queuedOp = undefined
-				let values: Partial<VariablesSchema> = {}
+				const values: Partial<VariablesSchema> = {}
 				updateSelectedDestinationVariables(state, values)
 				self.setVariableValues(values)
 				self.checkFeedbacks('take', 'take_tally_source', 'take_tally_dest')
@@ -582,12 +583,12 @@ export function getActions(
 
 							const output = state.getOutputById(dest)
 							if (!output) {
-								throw `${route} - ${dest} is not a valid Router Destination `
+								throw new Error(`${route} - ${dest} is not a valid Router Destination`)
 							}
 
 							const input = state.getInput(source)
 							if (!input) {
-								throw `${route} - ${source} is not a valid Router Source `
+								throw new Error(`${route} - ${source} is not a valid Router Source`)
 							}
 
 							mappedRoutes.set(output, input.id)

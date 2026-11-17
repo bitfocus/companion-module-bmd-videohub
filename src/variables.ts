@@ -103,6 +103,5 @@ export function updateSelectedDestinationVariables(
 	variableValues['selected_source_id'] = inputForSelectedOutput !== undefined ? inputForSelectedOutput.id + 1 : '?'
 
 	variableValues['selected_queued_source'] = selectedQueuedSource?.name ?? '?'
-	variableValues['selected_queued_source_id'] =
-		selectedQueuedSource !== undefined ? selectedQueuedSource.id + 1 : '?'
+	variableValues['selected_queued_source_id'] = selectedQueuedSource !== undefined ? selectedQueuedSource.id + 1 : '?'
 }

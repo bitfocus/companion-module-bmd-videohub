@@ -31,7 +31,7 @@ export function parseUserLockStateString(input: string): LockState | 'T' | null 
 	// <= 1 -> unlock
 	// >= 1 -> lock
 	// == 0 -> toggle
-	let lockNum = Number(input)
+	const lockNum = Number(input)
 	if (typeof lockNum != 'number' || Number.isNaN(lockNum)) {
 		return null
 	} else if (lockNum > 0) {

@@ -226,7 +226,7 @@ const mergeDynSuffixToBeExpressions: CompanionStaticUpgradeScript<VideoHubConfig
 			if (action.options.lock_state && !action.options.lock_state.isExpression) {
 				action.options.lock_state = {
 					isExpression: true,
-					value: `parseVariables("${action.options.lock_state.value}")`,
+					value: `parseVariables("${action.options.lock_state.value as string}")`,
 				}
 			}
 		}

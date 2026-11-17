@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/unbound-method */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ACK_TIMEOUT_MS, CommandQueue, MAX_IN_FLIGHT, type CommandQueueHost } from './commandQueue.js'
 
@@ -12,7 +13,7 @@ const createHost = () => {
 		},
 		isConnected: () => connected,
 		log: () => undefined,
-		reconnect: vi.fn(),
+		reconnect: vi.fn(() => undefined),
 	}
 
 	return {
@@ -25,7 +26,8 @@ const createHost = () => {
 }
 
 /** Promise rejections are expected throughout; keep them handled so the run stays clean. */
-const settled = (promise: Promise<void>) => promise.then(() => 'resolved' as const).catch(() => 'rejected' as const)
+const settled = async (promise: Promise<void>) =>
+	promise.then(() => 'resolved' as const).catch(() => 'rejected' as const)
 
 describe('CommandQueue', () => {
 	beforeEach(() => {
@@ -49,7 +51,7 @@ describe('CommandQueue', () => {
 		const { host, sent } = createHost()
 		const queue = new CommandQueue(host)
 
-		const results = ['A', 'B', 'C', 'D', 'E'].map((cmd) => settled(queue.enqueue(cmd)))
+		const results = ['A', 'B', 'C', 'D', 'E'].map(async (cmd) => settled(queue.enqueue(cmd)))
 
 		expect(sent).toEqual(['A', 'B', 'C', 'D'])
 		expect(queue.depth).toBe(5)
@@ -59,13 +61,7 @@ describe('CommandQueue', () => {
 
 		for (let i = 0; i < 4; i++) queue.handleAck()
 
-		await expect(Promise.all(results)).resolves.toEqual([
-			'resolved',
-			'resolved',
-			'resolved',
-			'resolved',
-			'resolved',
-		])
+		await expect(Promise.all(results)).resolves.toEqual(['resolved', 'resolved', 'resolved', 'resolved', 'resolved'])
 		expect(queue.depth).toBe(0)
 	})
 
@@ -98,7 +94,7 @@ describe('CommandQueue', () => {
 		const { host, sent } = createHost()
 		const queue = new CommandQueue(host)
 
-		const results = ['A', 'B', 'C', 'D', 'E'].map((cmd) => settled(queue.enqueue(cmd)))
+		const results = ['A', 'B', 'C', 'D', 'E'].map(async (cmd) => settled(queue.enqueue(cmd)))
 		expect(sent).toEqual(['A', 'B', 'C', 'D'])
 
 		queue.handleNak()
@@ -106,12 +102,7 @@ describe('CommandQueue', () => {
 		expect(sent).toEqual(['A', 'B', 'C', 'D', 'E'])
 
 		for (let i = 0; i < 4; i++) queue.handleAck()
-		await expect(Promise.all(results.slice(1))).resolves.toEqual([
-			'resolved',
-			'resolved',
-			'resolved',
-			'resolved',
-		])
+		await expect(Promise.all(results.slice(1))).resolves.toEqual(['resolved', 'resolved', 'resolved', 'resolved'])
 		expect(host.reconnect).not.toHaveBeenCalled()
 	})
 
@@ -119,18 +110,12 @@ describe('CommandQueue', () => {
 		const { host, sent } = createHost()
 		const queue = new CommandQueue(host)
 
-		const results = ['A', 'B', 'C', 'D', 'E'].map((cmd) => settled(queue.enqueue(cmd)))
+		const results = ['A', 'B', 'C', 'D', 'E'].map(async (cmd) => settled(queue.enqueue(cmd)))
 		expect(sent).toEqual(['A', 'B', 'C', 'D'])
 
 		await vi.advanceTimersByTimeAsync(ACK_TIMEOUT_MS)
 
-		await expect(Promise.all(results)).resolves.toEqual([
-			'rejected',
-			'rejected',
-			'rejected',
-			'rejected',
-			'rejected',
-		])
+		await expect(Promise.all(results)).resolves.toEqual(['rejected', 'rejected', 'rejected', 'rejected', 'rejected'])
 		expect(host.reconnect).toHaveBeenCalledTimes(1)
 		expect(queue.depth).toBe(0)
 	})
@@ -199,7 +184,7 @@ describe('CommandQueue', () => {
 		const { host } = createHost()
 		const queue = new CommandQueue(host)
 
-		const results = ['A', 'B'].map((cmd) => settled(queue.enqueue(cmd)))
+		const results = ['A', 'B'].map(async (cmd) => settled(queue.enqueue(cmd)))
 		queue.handleAck()
 		queue.handleAck()
 		await expect(Promise.all(results)).resolves.toEqual(['resolved', 'resolved'])

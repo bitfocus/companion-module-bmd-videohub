@@ -1,4 +1,4 @@
-import { InstanceBase, InstanceStatus, TCPHelper } from '@companion-module/base'
+import { InstanceBase, InstanceStatus, SomeCompanionConfigField, TCPHelper } from '@companion-module/base'
 import { DEFAULT_PORT, getConfigFields, VideoHubConfig } from './config.js'
 import { initVariables } from './variables.js'
 import { getPresets } from './presets.js'
@@ -49,7 +49,7 @@ export default class VideohubInstance extends InstanceBase<VideohubTypes> implem
 	/**
 	 * Creates the configuration fields for web config.
 	 */
-	getConfigFields() {
+	getConfigFields(): SomeCompanionConfigField[] {
 		return getConfigFields()
 	}
 
@@ -59,7 +59,7 @@ export default class VideohubInstance extends InstanceBase<VideohubTypes> implem
 	 * @access public
 	 * @since 1.0.0
 	 */
-	async destroy() {
+	async destroy(): Promise<void> {
 		this.api.flush('Instance destroyed')
 
 		if (this.socket !== undefined) {
@@ -77,7 +77,7 @@ export default class VideohubInstance extends InstanceBase<VideohubTypes> implem
 	 * Main initialization function called once the module
 	 * is OK to start doing things.
 	 */
-	async init(config: VideoHubConfig) {
+	async init(config: VideoHubConfig): Promise<void> {
 		this.config = config
 
 		this.state.updateCounts(config)
@@ -88,7 +88,7 @@ export default class VideohubInstance extends InstanceBase<VideohubTypes> implem
 		this.init_tcp()
 	}
 
-	initThings(includeVariables: boolean) {
+	initThings(includeVariables: boolean): void {
 		if (includeVariables) {
 			initVariables(this, this.state)
 		}
@@ -104,7 +104,7 @@ export default class VideohubInstance extends InstanceBase<VideohubTypes> implem
 	 * @access protected
 	 * @since 1.0.0
 	 */
-	init_tcp() {
+	init_tcp(): void {
 		this.lastDataReceivedAt = Date.now()
 
 		// Nothing queued against the old socket can still be acknowledged.
@@ -150,7 +150,7 @@ export default class VideohubInstance extends InstanceBase<VideohubTypes> implem
 			this.socket.on('data', (chunk) => {
 				this.lastDataReceivedAt = Date.now()
 				receivebuffer += chunk.toString()
-				let lineEnd = -1
+				let lineEnd: number
 				let discardOffset = 0
 
 				while ((lineEnd = receivebuffer.indexOf('\n', discardOffset)) !== -1) {
@@ -250,7 +250,7 @@ export default class VideohubInstance extends InstanceBase<VideohubTypes> implem
 	 * @param {Object} config - the new configuration
 	 * @access public
 	 */
-	async configUpdated(config: VideoHubConfig) {
+	async configUpdated(config: VideoHubConfig): Promise<void> {
 		let resetConnection = false
 
 		if (
