@@ -6,9 +6,12 @@
 	"scripts": {
 		"dev": "run build:main --watch",
 		"build": "rimraf dist && run build:main",
-		"build:main": "tsc -p tsconfig.json",
+		"build:main": "tsc -p tsconfig.build.json",
 		"dist": "companion-module-build",
-		"test": "vitest run"
+		"test": "vitest run",
+		"lint:raw": "eslint",
+		"lint": "yarn lint:raw .",
+		"format": "prettier -w ."
 	},
 	"repository": {
 		"type": "git",
@@ -21,9 +24,11 @@
 	"devDependencies": {
 		"@companion-module/tools": "^3.2.1",
 		"@types/node": "^22.20.5",
+		"eslint": "^10.15.0",
 		"prettier": "^3.10.1",
 		"rimraf": "^6.1.4",
 		"typescript": "~6.0.3",
+		"typescript-eslint": "^8.72.2",
 		"vite": "^8.3.8",
 		"vitest": "^5.1.0"
 	},
