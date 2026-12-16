@@ -67,7 +67,7 @@ export function updateLabels(self: InstanceBaseExt, state: VideohubState, labelt
 				if (output) {
 					output.name = label
 					output.label = `${num + 1}: ${label}`
-					variableValues[`output_${num + 1}`] = label
+					variableValues[`output_${output.outputId + 1}`] = label
 				}
 				break
 			}
@@ -178,8 +178,8 @@ export function updateRouting(self: InstanceBaseExt, state: VideohubState, label
 					output.fallback.push(src) // push the route returned from the hardware into the fallback route
 					output.route = src // now we set the route in the container to the new value
 
-					variableValues[`output_${dest + 1}_input`] = state.getInput(src)?.name ?? '?'
-					variableValues[`output_${dest + 1}_input_id`] = src + 1
+					variableValues[`output_${output.outputId + 1}_input`] = state.getInput(src)?.name ?? '?'
+					variableValues[`output_${output.outputId + 1}_input_id`] = src + 1
 				}
 				break
 			}
